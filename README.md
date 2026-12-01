@@ -48,7 +48,7 @@ baseline-flowers/
 │   └── products.js
 ├── assets/
 │   ├── favicon.svg
-│   └── images/ (local labelled SVG image placeholders)
+│   └── images/ (local optimized WebP floral artwork (converted from the supplied SVG illustrations))
 └── screenshots/
     └── README.md
 ```
@@ -68,7 +68,7 @@ All product records live in `js/products.js`. Each product has an ID, name, occa
 The heart action stores product IDs in `localStorage` under `baseline-favorites`. The header count updates across pages and `favorites.html` renders saved products. Storage is local to the current browser/device and is not synchronised between devices.
 
 ## ZIP checker
-The shared `checkDeliveryZip()` function in `js/main.js` validates five-digit input and compares it with a JavaScript ZIP array. The same function is called by the Delivery page and the Order Request. The array is intentionally empty until the client confirms exact delivery ZIP codes. Until then, the checker explains that coverage is unconfirmed and offers pickup as a possible alternative. No ZIP codes have been invented.
+The shared `checkDeliveryZip()` function in `js/main.js` validates five-digit input and compares it with a JavaScript ZIP array. The same function is called by the Delivery page and the Order Request. The array contains candidate ZIP codes for Phoenix, Laveen and Tempe/Ahwatukee-area service, including the shop ZIP 85042. The list and every positive result are explicitly marked `[Confirm with client]`; the florist must verify the exact delivery coverage before launch.
 
 ## Order request
 The four-step form validates required fields, checks the delivery ZIP for delivery requests, prevents past dates, blocks Sundays and shows a Saturday short-hours note. It counts the card message to 200 characters and displays a summary before a local success screen. It does not send data anywhere and does not take payment. The message says: “We will call you to confirm the price and payment.”
@@ -82,13 +82,13 @@ The four-step form validates required fields, checks the delivery ZIP for delive
 Semantic page landmarks, one H1 per page, skip link, visible keyboard focus, associated form labels, native validation, aria-live result/counter messages, keyboard-operated navigation, Escape-to-close menu/lightbox, button-based FAQ accordion and reduced-motion support are included. A full WCAG audit is still required before production.
 
 ## SEO
-Each page has a unique title and description, Open Graph tags, a local favicon, semantic headings and descriptive image alternatives. Florist JSON-LD is included on Home and Contact. `sitemap.xml` and `robots.txt` contain a clearly marked placeholder host and must be updated with the real deployment domain. The meta descriptions should be reviewed for the required 140–160 character target before launch.
+Each page has a unique title and description, Open Graph tags, a local favicon, semantic headings and descriptive image alternatives. Florist JSON-LD is included on Home and Contact. `sitemap.xml` and `robots.txt` use the supplied GitHub Pages project URL. The meta descriptions should be reviewed for the required 140–160 character target before launch.
 
 ## Visual interaction upgrade
-The shared stylesheet adds refined button sheen, understated navigation underlines, image zoom, card lift, animated FAQ expansion, a lightbox transition, and page entrance motion. `initMotion()` in `js/main.js` applies IntersectionObserver reveals to sections and cards, adds a scrolled-header state, and marks the current navigation link. Motion is disabled or reduced when the visitor requests reduced motion. The original brief explicitly says “No custom mouse cursor”, so the native cursor is retained even though a later design request suggested a custom one.
+The shared stylesheet adds refined button sheen, understated navigation underlines, image zoom, card lift, animated FAQ expansion, a lightbox transition, and page entrance motion. `initMotion()` in `js/main.js` applies IntersectionObserver reveals to sections and cards, adds a scrolled-header state, and marks the current navigation link. Motion is disabled or reduced when the visitor requests reduced motion. The custom cursor code and styles have been removed completely to comply with the brief.
 
 ## Deployment
-Upload the folder to a static host such as Netlify, Vercel static hosting, GitHub Pages or Cloudflare Pages. After a domain is assigned, replace `YOUR-LIVE-DOMAIN.example` in `sitemap.xml` and `robots.txt`, update the Open Graph image URL if needed, then submit the sitemap to search tools. No live URL or GitHub repository is claimed in this handoff because no account authorisation or deployment has been performed.
+Upload the folder to a static host such as Netlify, Vercel static hosting, GitHub Pages or Cloudflare Pages. The project metadata currently points to `https://saharrezahi34-lab.github.io/baseline-flowers-2/`. The repository was not pushed as part of this file edit; commit and push the updated files from your Git environment after reviewing the hand-in items.
 
 ## The 15 original website problems and how this concept addresses them
 1. **Three phone numbers:** the build uses only the confirmed main number, `(602) 437-1230`.
@@ -108,16 +108,16 @@ Upload the folder to a static host such as Netlify, Vercel static hosting, GitHu
 15. **Sympathy mixed into general shopping:** a separate quiet Sympathy page offers gentle guidance and the four specified categories.
 
 ## Asset and verification status — read before presenting as production-ready
-The execution environment used for this revision did not have outbound network access for downloading and optimising Unsplash/Pexels photography. To avoid fabricating photographs or falsely claiming stock-photo rights, the `assets/images/` files remain **clearly labelled SVG placeholders, not photographs**. Replace them with licensed, locally saved WebP flower photographs under 200 KB each, with accurate alt text and intrinsic dimensions, before client presentation or deployment. The historic image blocks are labelled placeholders as requested.
+The supplied SVG floral illustrations were converted to local WebP files under 200 KB and the unused SVG illustration files were removed. These WebP files are local floral artwork, **not downloaded flower photographs**. Download and replace them with client-approved/licensed real flower photographs before production; outbound image downloads were unavailable during this edit. The historic image blocks are labelled placeholders as requested.
 
-The original website desktop/mobile “before” captures, redesigned live-site “after” captures and Lighthouse desktop/mobile screenshots are not included: they could not be truthfully captured in this environment. See `screenshots/README.md`. No Lighthouse scores, device tests, production deployment, GitHub repository or live website URL are claimed. Run real browser tests at 375px, 768px and 1280px+, complete a WCAG contrast/accessibility audit, confirm the ZIP list and prices with the client, then capture the required screenshots and Lighthouse reports.
+The original website desktop/mobile “before” captures, redesigned live-site “after” captures and Lighthouse desktop/mobile screenshots are not included: they could not be truthfully captured in this environment. See `screenshots/HAND-IN-STATUS.md`. No Lighthouse scores, device tests, production deployment, GitHub repository or live website URL are claimed. Run real browser tests at 375px, 768px and 1280px+, complete a WCAG contrast/accessibility audit, confirm the ZIP list and prices with the client, then capture the required screenshots and Lighthouse reports.
 
-The current price filters and price sorting intentionally have no effect until actual numeric prices are confirmed; this avoids inventing prices. The delivery ZIP array is empty until the client supplies a confirmed list. The contact and wedding forms are local demonstrations and do not send or store submissions.
+The current price filters and price sorting intentionally have no effect until actual numeric prices are confirmed; this avoids inventing prices. The delivery ZIP array contains candidate ZIPs for the named areas and is explicitly marked `[Confirm with client]`; the florist must verify the exact service coverage before launch. The contact and wedding forms are local demonstrations and do not send or store submissions.
 
 
 ## Visual refinement update
 
-- The visual system includes restrained page-arrival transitions, viewport-triggered reveals, layered hover feedback, image zoom, header scroll treatment, and an optional desktop-only rounded pointer. The pointer is disabled for touch devices and users who request reduced motion.
-- Floral imagery now uses high-resolution Unsplash CDN image URLs with responsive crop and quality parameters. These are remote image assets, not locally downloaded WebP files; an internet connection is required to display them. Before commercial launch, confirm image licensing/attribution requirements and download approved images into the local assets folder as optimized WebP files.
+- The visual system includes restrained page-arrival transitions, viewport-triggered reveals, layered hover feedback, image zoom and header scroll treatment. The custom cursor has been removed completely to comply with the brief.
+- The current local WebP floral illustrations are optimized below 200 KB each. They are not real flower photographs; replace them with approved local WebP photography before production.
 - Pinterest was treated as visual inspiration rather than an image-hosting source. Pinterest images should not be copied or hotlinked without permission from their copyright holders.
 - Historical photographs remain clearly marked placeholders and have not been replaced with invented historical imagery.

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace the placeholder domain after deployment.
-Sitemap: https://YOUR-LIVE-DOMAIN.example/sitemap.xml
+Sitemap: https://saharrezahi34-lab.github.io/baseline-flowers-2/sitemap.xml

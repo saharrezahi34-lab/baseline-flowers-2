@@ -5,7 +5,17 @@
     "use strict";
 
     const products = window.BASELINE_PRODUCTS || [];
-    const DELIVERY_ZIPS = []; // Populate only after the client confirms the delivery ZIP list.
+    // Candidate ZIP codes mapped to Phoenix/South Mountain, Ahwatukee, Laveen and Tempe.
+    // Tempe ZIP 85281 includes the ASU area, which the official shop site excludes;
+    // address-level confirmation is still required for ASU and all delivery requests.
+    // Confirm the florist's actual delivery boundaries and fees before launch.
+    // Confirm with client
+    const DELIVERY_ZIPS = [
+        "85040", "85041", "85042", // Phoenix / South Mountain
+        "85044", "85045", "85048", // Ahwatukee
+        "85339",                  // Laveen
+        "85281", "85282", "85283", "85284" // Tempe
+    ];
     const $ = (selector, scope = document) => scope.querySelector(selector);
     const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -129,11 +139,11 @@
     function checkDeliveryZip(zip) {
         const clean = String(zip || "").trim();
         if (!/^\d{5}$/.test(clean)) return { valid: false, message: "Enter a valid 5-digit ZIP code." };
-        if (DELIVERY_ZIPS.includes(clean)) return { valid: true, message: "This ZIP code is in the confirmed delivery area. Delivery fee: [Confirm with client]." };
+        if (DELIVERY_ZIPS.includes(clean)) return { valid: true, message: "This ZIP is on the candidate delivery list. Coverage and delivery fee: [Confirm with client]." };
         if (DELIVERY_ZIPS.length === 0) {
             return { valid: false, message: "Delivery ZIP coverage has not yet been confirmed. Pickup may be available; please call the shop." };
         }
-        return { valid: false, message: "This ZIP code is not on the confirmed delivery list. Pickup may be available; please call the shop." };
+        return { valid: false, message: "This ZIP is not on the current candidate list. Coverage: [Confirm with client]. Pickup may be available; please call the shop." };
     }
 
     function initZipCheckers() {
@@ -353,70 +363,7 @@
         elements.forEach((element) => observer.observe(element));
     }
 
-
-    // Desktop-only rounded cursor with a delayed outer ring and interactive scaling.
-    function initCustomCursor() {
-        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!finePointer || reducedMotion) return;
-
-        const dot = document.createElement('span');
-        const ring = document.createElement('span');
-        dot.className = 'custom-cursor';
-        ring.className = 'custom-cursor-ring';
-        dot.setAttribute('aria-hidden', 'true');
-        ring.setAttribute('aria-hidden', 'true');
-        document.body.append(dot, ring);
-        document.body.classList.add('has-custom-cursor');
-
-        let pointerX = window.innerWidth / 2;
-        let pointerY = window.innerHeight / 2;
-        let ringX = pointerX;
-        let ringY = pointerY;
-        let frameRequested = false;
-
-        const render = () => {
-            dot.style.left = `${pointerX}px`;
-            dot.style.top = `${pointerY}px`;
-            ringX += (pointerX - ringX) * 0.18;
-            ringY += (pointerY - ringY) * 0.18;
-            ring.style.left = `${ringX}px`;
-            ring.style.top = `${ringY}px`;
-            if (Math.abs(pointerX - ringX) > 0.1 || Math.abs(pointerY - ringY) > 0.1) {
-                requestAnimationFrame(render);
-            } else {
-                frameRequested = false;
-            }
-        };
-
-        document.addEventListener('pointermove', (event) => {
-            pointerX = event.clientX;
-            pointerY = event.clientY;
-            if (!frameRequested) {
-                frameRequested = true;
-                requestAnimationFrame(render);
-            }
-        }, { passive: true });
-
-        document.addEventListener('pointerover', (event) => {
-            const target = event.target.closest('a, button, input, select, textarea, [role="button"], .product-card, .gallery-item');
-            dot.classList.toggle('is-interactive', Boolean(target));
-            ring.classList.toggle('is-interactive', Boolean(target));
-        });
-
-        document.addEventListener('pointerdown', () => ring.classList.add('is-pressed'));
-        document.addEventListener('pointerup', () => ring.classList.remove('is-pressed'));
-        document.addEventListener('pointerleave', () => {
-            dot.style.opacity = '0';
-            ring.style.opacity = '0';
-        });
-        document.addEventListener('pointerenter', () => {
-            dot.style.opacity = '1';
-            ring.style.opacity = '1';
-        });
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
-        initCustomCursor(); initMotion(); initNavigation(); updateFavoriteCount(); initShop(); initProduct(); initFavorites(); initZipCheckers(); initOrderForm(); initForms(); initFaq(); initGallery(); initPhoenixHours(); initSeasonalBanner();
+        initMotion(); initNavigation(); updateFavoriteCount(); initShop(); initProduct(); initFavorites(); initZipCheckers(); initOrderForm(); initForms(); initFaq(); initGallery(); initPhoenixHours(); initSeasonalBanner();
     });
 })();

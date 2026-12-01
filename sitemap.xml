@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- Replace YOUR-LIVE-DOMAIN.example after deployment. -->
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/index.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/shop.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/product.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/order.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/sympathy.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/weddings.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/story.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/delivery.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/contact.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/favorites.html</loc></url>
-    <url><loc>https://YOUR-LIVE-DOMAIN.example/404.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/index.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/shop.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/product.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/order.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/sympathy.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/weddings.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/story.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/delivery.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/contact.html</loc></url>
+    <url><loc>https://saharrezahi34-lab.github.io/baseline-flowers-2/favorites.html</loc></url>
 </urlset>
